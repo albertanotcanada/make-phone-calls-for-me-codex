@@ -11,7 +11,7 @@ async function post(url,b={},origin='http://127.0.0.1:4876'){
  return {status,...result}
 }
 ;(async()=>{
- const b={number:'+12125550142',name:'Alex',goal:'Ask about hours'}
+ const b={number:'+12125550142',name:'Alex',contact:'Max',voice:'cedar',goal:'Ask about hours'}
  assert.equal((await post('/dial',b)).status,400)
  b.consent=true
  assert.equal((await post('/dial',b,'https://example.com')).status,403)
@@ -20,9 +20,11 @@ async function post(url,b={},origin='http://127.0.0.1:4876'){
  assert.equal((await post('/dial',b)).status,400)
  assert.equal(requests.length,1)
  assert.equal(JSON.parse(requests[0].p.body).transport.destination,b.number)
+ assert.equal(JSON.parse(requests[0].p.body).session.audio.output.voice,'cedar')
+ assert.equal(x.call.contact,'Max');assert(!x.call.started)
  const send=(type,event_id,delta)=>socket.emit('message',JSON.stringify({type,event_id,delta}))
  send('transport.answered','1');send('session.input_transcript.delta','2','Hi');send('session.input_transcript.delta','2','Hi');send('session.output_transcript.delta','3','Hello')
- const {call}=await post('/state');assert.equal(call.lines.length,2);assert.equal(call.lines[0].text,'Hi');assert.equal(call.status,'Call in progress')
+ const {call}=await post('/state');assert(call.started);assert.equal(call.lines.length,2);assert.equal(call.lines[0].text,'Hi');assert.equal(call.status,'Call in progress')
  assert.equal((await post('/note',{id:call.id,note:'Tuesday works'})).status,200)
  assert(socket.sent.at(-1).content.includes('Tuesday'))
  send('session.input_transcript.delta','menu','For customer service, press three.')

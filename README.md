@@ -6,7 +6,7 @@ Enter a phone number and a task. Line uses OpenAI GPT-Live and an outbound SIP t
 
 ## Try it without credentials
 
-Open `Line.html` directly and choose **Try an example**. Practice mode is scripted and makes no calls.
+Open `Line.html` directly and choose **Example**. Practice mode is scripted and makes no calls.
 
 ## Run locally
 

@@ -1,19 +1,45 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Line · Personal caller</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AI Calling Assistant</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183b34;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main,header{width:min(1020px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px;border-bottom:1px solid #d9ddd4}b{font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}svg{width:36px}button,input,textarea{font:inherit;color:inherit}button{border:1px solid #d8ded8;border-radius:40px;padding:11px 17px;background:transparent;cursor:pointer;font-size:14px;font-weight:550}button:hover{background:#e5ebe0}button:disabled{opacity:.48;cursor:default}h1{font:normal clamp(41px,5vw,64px) Georgia;letter-spacing:-2.5px;margin:48px 0 10px}p{line-height:1.55;margin:8px 0 22px;color:#576961}section{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;margin:32px 0}article,aside,dialog{border:1px solid #e0e2da;background:white;border-radius:24px;padding:30px}aside{background:#113f36;color:white;display:flex;flex-direction:column;min-height:450px}label,h4{display:block;font-weight:600;margin:0 0 10px;font-size:14px}input:not([type=checkbox]),textarea{background:#fafbf8;border:1px solid #dde2db;border-radius:12px;padding:14px;width:100%;margin:0 0 20px;outline-color:#618b72;font-size:16px}textarea{line-height:1.45;resize:vertical}nav{justify-content:start;flex-wrap:wrap;gap:6px;margin:0 0 22px}nav button{font-size:13px;padding:8px 12px}.primary{background:#164e40;color:white;width:100%;border:none;padding:16px;font-size:16px}.primary:hover{background:#236855}small{font-size:13px;color:#687a70;line-height:1.5}aside small,aside p{color:#b9d3c7}h2{font:normal 29px Georgia;letter-spacing:-.7px;margin:8px 0 12px}#idle{text-align:center;margin:auto;max-width:290px}#wave{display:flex;align-items:center;justify-content:center;height:115px;gap:5px}i{width:5px;background:#c5f48c;border-radius:10px}.play i{animation:pulse .65s infinite alternate}@keyframes pulse{to{transform:scaleY(.2)}}#badge{background:#28584c;color:#d4f8aa;padding:7px 12px;border-radius:20px;font-size:12px}#log{max-height:315px;overflow:auto;margin:18px 0;overflow-wrap:anywhere}#log div{padding:11px 14px;margin:0 10% 12px 0;background:#28584c;border-radius:13px;line-height:1.45}#log div.ai{background:#e0f4c7;color:#193e35;margin:0 0 12px 10%}strong{display:block;font-size:12px;margin-bottom:4px}#stop{background:#ffd1bf;color:#752d24}aside button{color:white;border-color:#64847a}aside button:hover{background:#30564b}dialog{color:inherit;width:min(460px,94%)}dialog::backdrop{background:#07272080}dialog input:not([type=checkbox]){margin-bottom:12px;padding:10px}#brief{white-space:pre-wrap;overflow-wrap:anywhere}#err,#warning{color:#b53b26}footer{padding:0 0 35px}a{color:inherit}#summary{white-space:pre-wrap;overflow-wrap:anywhere} [hidden]{display:none!important}@media(max-width:740px){section{grid-template-columns:1fr}article,aside{padding:22px}header{height:72px}h1{margin-top:32px}aside{min-height:370px}}
-
-main{width:min(540px,92%)}header{width:min(900px,92%);height:76px}h1{text-align:center;font-size:clamp(36px,6vw,52px);margin:38px 0 24px;letter-spacing:-1.8px}article,aside{box-shadow:0 10px 40px #123c3408}label{font-size:16px}textarea{min-height:114px}#num{font-size:20px}.primary,#stop,#clear{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:74px;font-size:23px;font-weight:650;border-radius:19px}.primary svg{width:25px}#mode{display:block;text-align:center;margin-top:13px}#err:empty,#warning:empty{display:none}#err{text-align:center;margin:14px 0}#sample{display:block;border:0;margin:12px auto;text-decoration:underline;text-underline-offset:4px}aside{min-height:0;margin:34px 0}#clear{background:#d5f6a7;color:#113f36}#log{max-height:35vh}#log:empty{display:none}details{margin:18px 0}summary{cursor:pointer}details[open] summary{margin-bottom:16px}#prefs label{font-size:14px}#prefs input{margin-bottom:12px}#permission{line-height:1.45;font-size:15px;margin-bottom:18px}#hint{display:flex;gap:8px;align-items:center;margin:14px 0}#hint input{margin:0;min-width:0}#hint button{background:#dcf5b7;color:#153c32}#hintStatus{display:block;margin-bottom:10px}#statusDot{font-size:13px;background:#e5eae2;border-radius:30px;padding:7px 11px;margin-left:auto}#setup{padding:9px 13px}#statusDot.live{background:#cff2a3}#active{min-width:0}#log div{white-space:pre-wrap}#connectLink{border:0;padding:3px;text-decoration:underline}#savePrefs{width:100%;margin-top:6px}#goal{margin-bottom:18px}body{padding-bottom:24px}
-</style><header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#154e40"/><path d="M8 18v2m5-8v12m5-16v20m5-16v12m5-8v4" stroke="#c5f48c" stroke-width="3" stroke-linecap="round"/></svg>Line</b><span id=statusDot>Practice</span><button id=setup>Settings</button></header>
-<main><div id=compose><h1>Who should I call?</h1>
-<article>
-<label for=num>Phone number</label><input type=tel autocomplete=off id=num placeholder="(212) 555-0142" maxlength=25>
-<label for=goal>What should I do?</label><textarea id=goal rows=4 maxlength=1500 placeholder="Book a table for two on Friday. Any time between 6 and 8 works."></textarea>
-<button class=primary id=review><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden=true><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.1-.24 11 11 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .58 3.5 1 1 0 0 1-.24 1.1z"/></svg><span id=action>Practice call</span></button>
-<small id=mode>No one will be dialed. Try an example below.</small></article><button id=sample>Try an example</button></div>
-<aside id=active hidden><div class=row><span id=target></span><span id=badge></span></div><h2 id=state aria-live=polite></h2><p id=summary></p><div id=log></div>
-<form id=hint hidden><input id=message maxlength=350 placeholder="Send a note to your AI" aria-label="Note to assistant" required><button>Send</button></form><small id=hintStatus></small>
-<button id=stop>End call</button><button id=clear>New call</button></aside>
-<p id=err role=alert></p></main>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;min-height:100svh;padding:30px 15px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:radial-gradient(ellipse at 60% 28%,#c9f4ff,#c4e8ff);color:#07366f;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,520px);min-width:0}section,dialog{padding:32px;border-radius:20px;background:#ffffff64;box-shadow:0 6px 28px #497ebe07}
+header,.row,button,#hint,footer{display:flex;align-items:center;gap:11px}header{margin-bottom:26px;font-size:24px;font-weight:700;letter-spacing:-1px;color:#002e67}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(130deg,#00e0e7,#05b4ff);color:white}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.logo svg{width:27px;height:27px}
+.row,footer{justify-content:space-between}.pair{display:grid;grid-template-columns:.92fr 1.08fr;gap:13px}
+label,h3{display:block;font-size:13px;font-weight:600;margin:0 0 7px}
+.field{display:flex;align-items:center;position:relative;margin-bottom:17px;min-width:0}.field svg{position:absolute;left:12px;pointer-events:none;color:#689ec9}.field .arrow{left:auto;right:12px}.field .wave{color:#00b6c2}
+button,input,textarea,select{font:inherit;color:inherit}input:not([type=checkbox]),textarea,select{width:100%;min-width:0;display:block;background:#ffffff20;border:1px solid #a9d3ed99;border-radius:10px;padding:13px 14px;color:#174980}
+input:not([type=checkbox]),select{height:47px}.field input:not([type=checkbox]),select{padding-left:39px}select{appearance:none;padding-right:35px;cursor:pointer}
+textarea{resize:vertical;min-height:80px;margin-bottom:17px}::placeholder{color:#416694;opacity:1}
+:focus-visible{outline:3px solid #0099bf;outline-offset:2px}
+button{border:none;background:none;justify-content:center;cursor:pointer;padding:6px;border-radius:9px;font-weight:600}button:hover{filter:brightness(.94);background-color:#ffffff50}button:disabled{opacity:.6;cursor:wait}
+.primary,#stop,#clear,#savePrefs{width:100%;min-height:51px;font-size:16px;background:linear-gradient(100deg,#00b7b5,#00a79d);color:white;border-radius:10px;gap:8px}
+#review{margin-top:21px}#stop{background:linear-gradient(100deg,#f31992,#e91384)}#stop svg{transform:rotate(135deg)}button svg{fill:currentColor;stroke:none}
+footer{margin:8px 5px 0;color:#34648a;font-size:12px}#mode{font-size:12px;margin-right:auto}#statusDot{font-weight:600}#statusDot.live{color:#007770}
+h2{font-size:25px;letter-spacing:-.7px;margin:0;overflow-wrap:anywhere}#active{text-align:center}#target{color:#5086ba;margin:3px 0 8px}#state{font-weight:600;color:#008b8b;font-size:14px;margin-bottom:19px}#state:before{content:"";display:inline-block;width:7px;height:7px;background:#04b8b5;border-radius:50%;margin-right:7px;vertical-align:2px}
+#clock{font-variant-numeric:tabular-nums}#log,h3,#summary{text-align:left}#log{background:#b9edff40;height:clamp(185px,30vh,265px);padding:14px;border-radius:10px;overflow:auto;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:19px}#log div{margin-bottom:12px}strong{display:block;font-size:12px;color:#008b91;margin-bottom:2px}.ai strong{color:#007dc1}
+#summary{overflow-wrap:anywhere}#summary:empty,#warning:empty,#err:empty{display:none}#hint{margin:12px 0}#hintStatus{display:block}#noteBox{text-align:left;margin-top:10px}summary{cursor:pointer;font-size:14px}
+dialog{color:inherit;width:min(94%,470px);border:none;background:#effaff;max-height:92svh}dialog::backdrop{background:#07284c70}dialog input:not([type=checkbox]){margin:5px 0 12px;background:white}dialog button{margin:12px 0}#brief{white-space:pre-wrap;overflow-wrap:anywhere}#permission{font-size:14px}#warning,#err{color:#a21e50}a{color:inherit}
+@media(max-width:540px){section,dialog{padding:22px}header{font-size:21px}.pair{gap:9px;grid-template-columns:.85fr 1.15fr}.pair input:not([type=checkbox]){padding:9px 5px 9px 28px;font-size:14px}.pair svg{width:15px;left:8px}footer{gap:4px}#mode{font-size:11px}}
+@media(max-width:380px){.pair{grid-template-columns:1fr}header{font-size:19px}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden=true><defs>
+<path id=wave d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/>
+<path id=phone d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.1-.24 11 11 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .58 3.5 1 1 0 0 1-.24 1.1z"/>
+</defs></svg>
+<main><section><header><span class=logo><svg viewBox="0 0 24 24"><use href="#wave"/></svg></span>AI Calling Assistant</header>
+<div id=compose><div class=pair>
+<div><label for=contact>Contact name</label><div class=field><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2"/></svg><input id=contact maxlength=70 placeholder="Max"></div></div>
+<div><label for=num>Phone number</label><div class=field><svg viewBox="0 0 24 24"><use href="#phone"/></svg><input id=num type=tel maxlength=25 placeholder="(212) 555-0142"></div></div></div>
+<label for=goal>Call instructions</label><textarea id=goal rows=2 maxlength=1500 placeholder="Call Max to schedule a meeting for next week. Be friendly and professional."></textarea>
+<label for=voice>Voice</label><div class=field><svg class=wave viewBox="0 0 24 24"><use href="#wave"/></svg><select id=voice><option value=marin>Friendly female voice</option><option value=cedar>Friendly male voice</option></select><svg class=arrow viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+<button class=primary id=review><svg viewBox="0 0 24 24"><use href="#phone"/></svg><span id=action>Make Call</span></button></div>
+<div id=active hidden><h2 id=recipient></h2><div id=target></div><div id=state><span id=phase></span><span id=clock></span></div>
+<p id=summary></p><h3>Live transcript</h3><div id=log></div>
+<button id=stop><svg viewBox="0 0 24 24"><use href="#phone"/></svg>End Call</button><button id=clear>New call</button>
+<details id=noteBox hidden><summary>Send a note to your AI</summary><form id=hint><input id=message maxlength=350 placeholder="Type a note" aria-label="Note to assistant" required><button>Send</button></form><small id=hintStatus></small></details></div>
+<p id=err role=alert></p></section><footer><span id=statusDot>Practice</span><small id=mode>No real calls</small><button id=sample>Example</button><button id=setup>Settings</button></footer></main>
 <dialog id=modal><div class=row><h2 id=title></h2><button id=closeBtn aria-label=Close>✕</button></div>
 <div id=settings><form id=prefs><label for=person>Your first name</label><input id=person value="Alex" maxlength=55 required>
 <label for=email>Optional email for follow-up</label><input id=email type=email placeholder="you@example.com" maxlength=150>
@@ -34,22 +60,31 @@ async function api(path,body={}){
  const v=await r.json();if(v.error)throw Error(v.error);return v
 }
 function update(v){
- ready=v.ready;$('action').textContent=ready?'Call for me':'Practice call'
+ ready=v.ready;$('action').textContent='Make Call'
  $('statusDot').textContent=ready?'Live':'Practice';$('statusDot').className=ready?'live':''
- $('mode').textContent=ready?'You’ll confirm the number before dialing.':'No one will be dialed. Connect a line in Settings.'
+ $('mode').textContent=ready?'Review before dialing':'No real calls'
  if(!preview)render(v.call)
 }
+function tickClock(){
+ if(!call)return
+ const elapsed=Math.max(0,Math.floor(((call.ended||Date.now())-call.started)/1000))
+ $('clock').textContent=call.started?' · '+[Math.floor(elapsed/60),elapsed%60].map(x=>String(x).padStart(2,'0')).join(':'):''
+}
+setInterval(tickClock,500)
 function render(c){
  if(!!c!==!!call)window.scrollTo(0,0);call=c;clearTimeout(poll)
- $('compose').hidden=!!c;$('statusDot').hidden=!!c;$('hint').hidden=!c||c.done||c.status!=='Call in progress';if(!c){$('hintStatus').textContent='';$('message').value=''}
+ $('compose').hidden=!!c;$('statusDot').hidden=!!c;$('noteBox').hidden=preview||!c||c.done||c.status!=='Call in progress';if(!c){$('hintStatus').textContent='';$('message').value=''}
  $('active').hidden=!c;$('review').disabled=!!c||pending;$('setup').disabled=!!c||pending
- $('badge').textContent=c?(preview?'Practice':c.done?'Finished':'Live'):'Standby'
+ $('sample').hidden=!!c;$('mode').textContent=c?(preview?'Practice · No real call':'Live call'):(ready?'Review before dialing':'No real calls')
  if(!c)return
- $('state').textContent=c.status;$('target').textContent=c.number
+ $('recipient').textContent=c.contact||'Recipient'
+ $('phase').textContent=c.status
+ $('target').textContent=c.number.replace(/^\+1(\d{3})(\d{3})(\d{4})$/,'($1) $2-$3')
+ tickClock()
  $('summary').textContent=c.summary||c.issue||'';$('stop').hidden=c.done;$('clear').hidden=!c.done
  const log=$('log'),bottom=log.scrollHeight-log.scrollTop-log.clientHeight<40
  log.replaceChildren()
- for(const l of c.lines){const d=document.createElement('div'),n=document.createElement('strong');n.textContent=l.who;if(l.who==='Assistant')d.className='ai';d.append(n,l.text);log.append(d)}
+ for(const l of c.lines){const d=document.createElement('div'),n=document.createElement('strong');n.textContent=l.who==='Assistant'?(c.name||'Caller')+"’s assistant":(c.contact||'Recipient');if(l.who==='Assistant')d.className='ai';d.append(n,l.text);log.append(d)}
  if(bottom)log.scrollTop=log.scrollHeight
  if(!preview&&(!c.done||c.summary==='Preparing recap…'))poll=setTimeout(sync,1000)
 }
@@ -65,29 +100,35 @@ if(local){$('fields').hidden=$('save').hidden=true;$('help').textContent='This s
 $('setup').onclick=()=>show(true)
 $('credentials').onsubmit=async e=>{e.preventDefault();try{update(await api('connect',Object.fromEntries(new FormData(e.target))));e.target.reset();$('modal').close()}catch(e){$('warning').textContent=e.message}}
 $('review').onclick=()=>{
+ if(!ready&&!$('num').value&&!$('goal').value&&!$('contact').value)return $('sample').onclick()
  let number=$('num').value.replace(/[ ().-]/g,'');if(/^\d{10}$/.test(number))number='+1'+number
  const name=$('person').value.trim(),goal=$('goal').value.trim(),email=$('email').value.trim(),rules=$('rules').value.trim()
  if(!name||!$('email').checkValidity()){show(true);$('warning').textContent='Check your name and email.';return}
  if(!/^\+[1-9]\d{7,14}$/.test(number)||!goal||!name){$('err').textContent='Enter the phone number and what you want me to do.';return}
- $('err').textContent='';details={number,name,goal,email,rules};if(!ready)return practice(details,false);$('brief').textContent=number+' · For '+name+'\n\n'+goal+(rules?'\n'+rules:'')+(email?'\nFollow-up email · '+email:'')+(ready?'\n\nOne call, up to five minutes.':'\n\nScripted simulation only.');$('permission').hidden=!ready;$('agree').checked=false;$('go').textContent=ready?'Place call':'Start practice';show(false)
+ $('err').textContent='';details={number,name,goal,email,rules,contact:$('contact').value.trim(),voice:$('voice').value};if(!ready)return practice(details,false);$('brief').textContent=(details.contact?details.contact+' · ':'')+number+' · For '+name+'\n\n'+goal+(rules?'\n'+rules:'')+(email?'\nFollow-up email · '+email:'')+(ready?'\n\nOne call, up to five minutes.':'\n\nScripted simulation only.');$('permission').hidden=!ready;$('agree').checked=false;$('go').textContent=ready?'Place call':'Start practice';show(false)
 }
 function practice(d,sample){
  preview=true;let i=0
- const messages=["Hi, I’m an AI assistant calling for "+d.name+". This call is transcribed. Is it okay to continue?","Sure, how can I help?",sample?"Do you have an indoor table for two this Friday around seven?":d.goal,sample?"We have 7:15 indoors. Should I book that?":"Let me check. Can I follow up by email?",sample?"Yes, please. Under Alex, thank you!":"Yes, email would be great. Thank you!",sample?"You’re confirmed for Friday at 7:15.":"Sounds good. Bye!"]
- const c={status:'Ringing…',number:d.number,lines:[],done:false};render(c)
- timer=setInterval(()=>{c.status='Call in progress';if(i<messages.length){c.lines.push({who:i%2?'Recipient':'Assistant',text:messages[i++]})}else{clearInterval(timer);c.done=true;c.status='Practice complete';c.summary=sample?'Sample reservation for two indoors, Friday at 7:15 PM. No real booking was made.':'Sample outcome only. No confirmed outcome. No call was placed.'}render(c)},1450)
+ const messages=sample?['Hello?', 'Hi, Max! I’m calling on behalf of Agnes. Do you have time to meet next week?', 'Sure, how about Tuesday at 2 PM?', 'Tuesday at 2 works. I’ll let Agnes know. Thanks, Max!', 'Great, see you then.']:['Hello?', 'Hi, I’m an AI assistant calling for '+d.name+'. This call is transcribed. Is it okay to continue?', 'Sure, how can I help?', d.goal, 'Let me check. Can I follow up by email?', 'Yes, thank you!']
+ const c={status:'Ringing…',number:d.number,name:d.name,contact:d.contact,lines:[],done:false};render(c)
+ timer=setInterval(()=>{
+  c.started ||= Date.now();c.status='Call in progress'
+  if(i<messages.length)c.lines.push({who:i%2?'Assistant':'Recipient',text:messages[i++]})
+  else{clearInterval(timer);c.done=true;c.ended=Date.now();c.status='Practice complete';c.summary=sample?'Max agreed to meet Tuesday at 2 PM. This was a simulation.':'Practice only. No call was placed.'}
+  render(c)
+ },2400)
 }
-$('sample').onclick=()=>practice({number:'+1 212 555 0142',name:'Alex'},true)
+$('sample').onclick=()=>practice({number:'+12125550142',name:'Agnes',contact:'Max'},true)
 $('go').onclick=async()=>{
  if(ready&&!$('agree').checked){$('warning').textContent='Confirm permission before dialing.';return}
  $('modal').close()
  if(!ready)practice(details,false)
  else{pending=true;$('review').disabled=$('sample').disabled=$('setup').disabled=true;$('action').textContent='Connecting…'
- try{const v=await api('dial',{...details,consent:true});pending=false;update(v)}catch(e){$('err').textContent=e.message;pending=false;await sync()}finally{$('sample').disabled=false;$('action').textContent=ready?'Call for me':'Practice call'}}
+ try{const v=await api('dial',{...details,consent:true});pending=false;update(v)}catch(e){$('err').textContent=e.message;pending=false;await sync()}finally{$('sample').disabled=false;$('action').textContent='Make Call'}}
  
 }
-$('stop').onclick=async()=>{if(preview){clearInterval(timer);render({...call,done:true,status:'Practice stopped'})}else try{update(await api('end',{id:call.id}))}catch{sync()}}
-$('clear').onclick=async()=>{$('num').value='';$('goal').value='';$('err').textContent='';if(preview){preview=false;render(null)}else try{update(await api('clear'))}catch{sync()}}
+$('stop').onclick=async()=>{if(preview){clearInterval(timer);render({...call,ended:Date.now(),done:true,status:'Practice stopped'})}else try{update(await api('end',{id:call.id}))}catch{sync()}}
+$('clear').onclick=async()=>{$('contact').value='';$('noteBox').open=false;$('num').value='';$('goal').value='';$('err').textContent='';if(preview){preview=false;render(null)}else try{update(await api('clear'))}catch{sync()}}
 $('hint').onsubmit=async e=>{
  e.preventDefault();const note=$('message').value.trim();if(!note||!call||call.done)return
  try{if(!preview)await api('note',{id:call.id,note});$('message').value='';$('hintStatus').textContent=preview?'Practice only · The script won’t change.':'Note sent to assistant.'}catch{$('hintStatus').textContent='Could not send note.'}
