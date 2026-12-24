@@ -1,0 +1,95 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Line · Personal caller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183b34;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main,header{width:min(1020px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px;border-bottom:1px solid #d9ddd4}b{font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}svg{width:36px}button,input,textarea{font:inherit;color:inherit}button{border:1px solid #d8ded8;border-radius:40px;padding:11px 17px;background:transparent;cursor:pointer;font-size:14px;font-weight:550}button:hover{background:#e5ebe0}button:disabled{opacity:.48;cursor:default}h1{font:normal clamp(41px,5vw,64px) Georgia;letter-spacing:-2.5px;margin:48px 0 10px}p{line-height:1.55;margin:8px 0 22px;color:#576961}section{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;margin:32px 0}article,aside,dialog{border:1px solid #e0e2da;background:white;border-radius:24px;padding:30px}aside{background:#113f36;color:white;display:flex;flex-direction:column;min-height:450px}label,h4{display:block;font-weight:600;margin:0 0 10px;font-size:14px}input:not([type=checkbox]),textarea{background:#fafbf8;border:1px solid #dde2db;border-radius:12px;padding:14px;width:100%;margin:0 0 20px;outline-color:#618b72;font-size:16px}textarea{line-height:1.45;resize:vertical}nav{justify-content:start;flex-wrap:wrap;gap:6px;margin:0 0 22px}nav button{font-size:13px;padding:8px 12px}.primary{background:#164e40;color:white;width:100%;border:none;padding:16px;font-size:16px}.primary:hover{background:#236855}small{font-size:13px;color:#687a70;line-height:1.5}aside small,aside p{color:#b9d3c7}h2{font:normal 29px Georgia;letter-spacing:-.7px;margin:8px 0 12px}#idle{text-align:center;margin:auto;max-width:290px}#wave{display:flex;align-items:center;justify-content:center;height:115px;gap:5px}i{width:5px;background:#c5f48c;border-radius:10px}.play i{animation:pulse .65s infinite alternate}@keyframes pulse{to{transform:scaleY(.2)}}#badge{background:#28584c;color:#d4f8aa;padding:7px 12px;border-radius:20px;font-size:12px}#log{max-height:315px;overflow:auto;margin:18px 0;overflow-wrap:anywhere}#log div{padding:11px 14px;margin:0 10% 12px 0;background:#28584c;border-radius:13px;line-height:1.45}#log div.ai{background:#e0f4c7;color:#193e35;margin:0 0 12px 10%}strong{display:block;font-size:12px;margin-bottom:4px}#stop{background:#ffd1bf;color:#752d24}aside button{color:white;border-color:#64847a}aside button:hover{background:#30564b}dialog{color:inherit;width:min(460px,94%)}dialog::backdrop{background:#07272080}dialog input:not([type=checkbox]){margin-bottom:12px;padding:10px}#brief{white-space:pre-wrap;overflow-wrap:anywhere}#err,#warning{color:#b53b26}footer{padding:0 0 35px}a{color:inherit}#summary{white-space:pre-wrap;overflow-wrap:anywhere} [hidden]{display:none!important}@media(max-width:740px){section{grid-template-columns:1fr}article,aside{padding:22px}header{height:72px}h1{margin-top:32px}aside{min-height:370px}}
+
+main{width:min(540px,92%)}header{width:min(900px,92%);height:76px}h1{text-align:center;font-size:clamp(36px,6vw,52px);margin:38px 0 24px;letter-spacing:-1.8px}article,aside{box-shadow:0 10px 40px #123c3408}label{font-size:16px}textarea{min-height:114px}#num{font-size:20px}.primary,#stop,#clear{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:74px;font-size:23px;font-weight:650;border-radius:19px}.primary svg{width:25px}#mode{display:block;text-align:center;margin-top:13px}#err:empty,#warning:empty{display:none}#err{text-align:center;margin:14px 0}#sample{display:block;border:0;margin:12px auto;text-decoration:underline;text-underline-offset:4px}aside{min-height:0;margin:34px 0}#clear{background:#d5f6a7;color:#113f36}#log{max-height:35vh}#log:empty{display:none}details{margin:18px 0}summary{cursor:pointer}details[open] summary{margin-bottom:16px}#prefs label{font-size:14px}#prefs input{margin-bottom:12px}#permission{line-height:1.45;font-size:15px;margin-bottom:18px}#hint{display:flex;gap:8px;align-items:center;margin:14px 0}#hint input{margin:0;min-width:0}#hint button{background:#dcf5b7;color:#153c32}#hintStatus{display:block;margin-bottom:10px}#statusDot{font-size:13px;background:#e5eae2;border-radius:30px;padding:7px 11px;margin-left:auto}#setup{padding:9px 13px}#statusDot.live{background:#cff2a3}#active{min-width:0}#log div{white-space:pre-wrap}#connectLink{border:0;padding:3px;text-decoration:underline}#savePrefs{width:100%;margin-top:6px}#goal{margin-bottom:18px}body{padding-bottom:24px}
+</style><header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#154e40"/><path d="M8 18v2m5-8v12m5-16v20m5-16v12m5-8v4" stroke="#c5f48c" stroke-width="3" stroke-linecap="round"/></svg>Line</b><span id=statusDot>Practice</span><button id=setup>Settings</button></header>
+<main><div id=compose><h1>Who should I call?</h1>
+<article>
+<label for=num>Phone number</label><input type=tel autocomplete=off id=num placeholder="(212) 555-0142" maxlength=25>
+<label for=goal>What should I do?</label><textarea id=goal rows=4 maxlength=1500 placeholder="Book a table for two on Friday. Any time between 6 and 8 works."></textarea>
+<button class=primary id=review><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden=true><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.1-.24 11 11 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .58 3.5 1 1 0 0 1-.24 1.1z"/></svg><span id=action>Practice call</span></button>
+<small id=mode>No one will be dialed. Try an example below.</small></article><button id=sample>Try an example</button></div>
+<aside id=active hidden><div class=row><span id=target></span><span id=badge></span></div><h2 id=state aria-live=polite></h2><p id=summary></p><div id=log></div>
+<form id=hint hidden><input id=message maxlength=350 placeholder="Send a note to your AI" aria-label="Note to assistant" required><button>Send</button></form><small id=hintStatus></small>
+<button id=stop>End call</button><button id=clear>New call</button></aside>
+<p id=err role=alert></p></main>
+<dialog id=modal><div class=row><h2 id=title></h2><button id=closeBtn aria-label=Close>✕</button></div>
+<div id=settings><form id=prefs><label for=person>Your first name</label><input id=person value="Alex" maxlength=55 required>
+<label for=email>Optional email for follow-up</label><input id=email type=email placeholder="you@example.com" maxlength=150>
+<label for=rules>Preferences for every call</label><textarea rows=3 id=rules maxlength=400 placeholder="Afternoons work best. Ask for email instead of a callback."></textarea>
+<small>Saved in this browser. These details go to your AI on each live call. It may share your email for follow-up.</small><button id=savePrefs>Save preferences</button></form>
+<details id=connection><summary>Connect phone line</summary><form id=credentials><p id=help>Enter your OpenAI and SIP details. They stay in server memory until you quit. <a href="https://developers.openai.com/api/docs/guides/voice-sip" target=_blank rel=noopener>Setup guide</a></p>
+<div id=fields></div><button class=primary id=save>Use these settings</button></form></details></div>
+<div id=confirmBox><p id=brief></p><label id=permission><input type=checkbox id=agree> I have permission for this AI call and transcription and accept usage charges.</label><button id=go class=primary></button></div><p id=warning role=alert></p></dialog>
+<script>
+const $=id=>document.getElementById(id),local=location.protocol==='file:'
+let ready=false,call=null,preview=false,pending=false,timer,poll,details
+const profile=['person','email','rules']
+try{for(const k of profile)$(k).value=localStorage.getItem('line-'+k)||$(k).value}catch{}
+$('prefs').onsubmit=e=>{e.preventDefault();if(!$('person').value.trim())return $('person').focus()
+ try{for(const k of profile)localStorage.setItem('line-'+k,$(k).value.trim());$('modal').close()}catch{$('warning').textContent='These preferences will only last until you close the page.'}}
+async function api(path,body={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const v=await r.json();if(v.error)throw Error(v.error);return v
+}
+function update(v){
+ ready=v.ready;$('action').textContent=ready?'Call for me':'Practice call'
+ $('statusDot').textContent=ready?'Live':'Practice';$('statusDot').className=ready?'live':''
+ $('mode').textContent=ready?'You’ll confirm the number before dialing.':'No one will be dialed. Connect a line in Settings.'
+ if(!preview)render(v.call)
+}
+function render(c){
+ if(!!c!==!!call)window.scrollTo(0,0);call=c;clearTimeout(poll)
+ $('compose').hidden=!!c;$('statusDot').hidden=!!c;$('hint').hidden=!c||c.done||c.status!=='Call in progress';if(!c){$('hintStatus').textContent='';$('message').value=''}
+ $('active').hidden=!c;$('review').disabled=!!c||pending;$('setup').disabled=!!c||pending
+ $('badge').textContent=c?(preview?'Practice':c.done?'Finished':'Live'):'Standby'
+ if(!c)return
+ $('state').textContent=c.status;$('target').textContent=c.number
+ $('summary').textContent=c.summary||c.issue||'';$('stop').hidden=c.done;$('clear').hidden=!c.done
+ const log=$('log'),bottom=log.scrollHeight-log.scrollTop-log.clientHeight<40
+ log.replaceChildren()
+ for(const l of c.lines){const d=document.createElement('div'),n=document.createElement('strong');n.textContent=l.who;if(l.who==='Assistant')d.className='ai';d.append(n,l.text);log.append(d)}
+ if(bottom)log.scrollTop=log.scrollHeight
+ if(!preview&&(!c.done||c.summary==='Preparing recap…'))poll=setTimeout(sync,1000)
+}
+async function sync(){try{update(await api('state'))}catch{$('err').textContent='Connection lost. Check the local server and carrier.';poll=setTimeout(sync,2500)}}
+function show(set){
+ $('warning').textContent='';$('settings').hidden=!set;$('confirmBox').hidden=set;$('title').textContent=set?'Settings':ready?'Review live call':'Practice call';$('modal').showModal()
+}
+$('closeBtn').onclick=()=>$('modal').close()
+for(const [key,label] of Object.entries({OPENAI_API_KEY:'OpenAI API key',SIP_URL:'SIP endpoint (sips:host:5061)',SIP_USERNAME:'SIP username',SIP_PASSWORD:'SIP password',CALLER_NUMBER:'Your provider number (+1…)'})){
+ const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.name=key;i.required=true;i.autocomplete='off';if(/KEY|PASSWORD/.test(key))i.type='password';l.append(i);$('fields').append(l)
+}
+if(local){$('fields').hidden=$('save').hidden=true;$('help').textContent='This standalone preview works offline. For real calls, open Start.command in the Line folder, then connect your OpenAI API key and SIP phone provider in that window.'}else sync()
+$('setup').onclick=()=>show(true)
+$('credentials').onsubmit=async e=>{e.preventDefault();try{update(await api('connect',Object.fromEntries(new FormData(e.target))));e.target.reset();$('modal').close()}catch(e){$('warning').textContent=e.message}}
+$('review').onclick=()=>{
+ let number=$('num').value.replace(/[ ().-]/g,'');if(/^\d{10}$/.test(number))number='+1'+number
+ const name=$('person').value.trim(),goal=$('goal').value.trim(),email=$('email').value.trim(),rules=$('rules').value.trim()
+ if(!name||!$('email').checkValidity()){show(true);$('warning').textContent='Check your name and email.';return}
+ if(!/^\+[1-9]\d{7,14}$/.test(number)||!goal||!name){$('err').textContent='Enter the phone number and what you want me to do.';return}
+ $('err').textContent='';details={number,name,goal,email,rules};if(!ready)return practice(details,false);$('brief').textContent=number+' · For '+name+'\n\n'+goal+(rules?'\n'+rules:'')+(email?'\nFollow-up email · '+email:'')+(ready?'\n\nOne call, up to five minutes.':'\n\nScripted simulation only.');$('permission').hidden=!ready;$('agree').checked=false;$('go').textContent=ready?'Place call':'Start practice';show(false)
+}
+function practice(d,sample){
+ preview=true;let i=0
+ const messages=["Hi, I’m an AI assistant calling for "+d.name+". This call is transcribed. Is it okay to continue?","Sure, how can I help?",sample?"Do you have an indoor table for two this Friday around seven?":d.goal,sample?"We have 7:15 indoors. Should I book that?":"Let me check. Can I follow up by email?",sample?"Yes, please. Under Alex, thank you!":"Yes, email would be great. Thank you!",sample?"You’re confirmed for Friday at 7:15.":"Sounds good. Bye!"]
+ const c={status:'Ringing…',number:d.number,lines:[],done:false};render(c)
+ timer=setInterval(()=>{c.status='Call in progress';if(i<messages.length){c.lines.push({who:i%2?'Recipient':'Assistant',text:messages[i++]})}else{clearInterval(timer);c.done=true;c.status='Practice complete';c.summary=sample?'Sample reservation for two indoors, Friday at 7:15 PM. No real booking was made.':'Sample outcome only. No confirmed outcome. No call was placed.'}render(c)},1450)
+}
+$('sample').onclick=()=>practice({number:'+1 212 555 0142',name:'Alex'},true)
+$('go').onclick=async()=>{
+ if(ready&&!$('agree').checked){$('warning').textContent='Confirm permission before dialing.';return}
+ $('modal').close()
+ if(!ready)practice(details,false)
+ else{pending=true;$('review').disabled=$('sample').disabled=$('setup').disabled=true;$('action').textContent='Connecting…'
+ try{const v=await api('dial',{...details,consent:true});pending=false;update(v)}catch(e){$('err').textContent=e.message;pending=false;await sync()}finally{$('sample').disabled=false;$('action').textContent=ready?'Call for me':'Practice call'}}
+ 
+}
+$('stop').onclick=async()=>{if(preview){clearInterval(timer);render({...call,done:true,status:'Practice stopped'})}else try{update(await api('end',{id:call.id}))}catch{sync()}}
+$('clear').onclick=async()=>{$('num').value='';$('goal').value='';$('err').textContent='';if(preview){preview=false;render(null)}else try{update(await api('clear'))}catch{sync()}}
+$('hint').onsubmit=async e=>{
+ e.preventDefault();const note=$('message').value.trim();if(!note||!call||call.done)return
+ try{if(!preview)await api('note',{id:call.id,note});$('message').value='';$('hintStatus').textContent=preview?'Practice only · The script won’t change.':'Note sent to assistant.'}catch{$('hintStatus').textContent='Could not send note.'}
+}
+</script></html>
